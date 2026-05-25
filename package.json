@@ -1,0 +1,44 @@
+{
+  "name": "dbtest",
+  "version": "0.1.0",
+  "description": "AI-powered database health check CLI tool using Claude + MCP",
+  "type": "module",
+  "bin": {
+    "dbtest": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsup",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --check \"src/**/*.ts\" \"*.json\" \"*.md\"",
+    "format:fix": "prettier --write \"src/**/*.ts\" \"*.json\" \"*.md\"",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down -v",
+    "db:reset": "docker compose down -v && docker compose up -d --wait",
+    "db:status": "docker compose ps"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "commander": "^13.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.13.10",
+    "eslint": "^10.3.0",
+    "prettier": "^3.8.3",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.59.1",
+    "vitest": "^3.0.9"
+  }
+}

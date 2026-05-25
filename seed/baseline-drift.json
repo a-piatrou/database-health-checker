@@ -1,0 +1,75 @@
+{
+  "tables": {
+    "users": {
+      "columns": [
+        "id:integer:NOT NULL",
+        "email:character varying(255):NOT NULL",
+        "name:character varying(255):NOT NULL",
+        "phone:character varying(50):NULL",
+        "bio:text:NULL",
+        "status:character varying(50):NOT NULL",
+        "created_at:timestamp without time zone:NULL",
+        "last_login:timestamp without time zone:NULL"
+      ],
+      "indexes": ["users_pkey(id):UNIQUE", "users_email_key(email):UNIQUE"]
+    },
+    "addresses": {
+      "columns": [
+        "id:integer:NOT NULL",
+        "user_id:integer:NULL",
+        "street:character varying(255):NOT NULL",
+        "city:character varying(100):NOT NULL",
+        "state:character varying(50):NULL",
+        "country:character varying(100):NOT NULL",
+        "zip:character varying(20):NOT NULL"
+      ],
+      "indexes": ["addresses_pkey(id):UNIQUE", "idx_addresses_user_id(user_id)"]
+    },
+    "categories": {
+      "columns": ["id:integer:NOT NULL", "name:character varying(100):NOT NULL", "parent_id:integer:NULL"],
+      "indexes": ["categories_pkey(id):UNIQUE"]
+    },
+    "tags": {
+      "columns": ["id:integer:NOT NULL", "name:character varying(100):NOT NULL"],
+      "indexes": ["tags_pkey(id):UNIQUE", "tags_name_key(name):UNIQUE"]
+    },
+    "products": {
+      "columns": [
+        "id:integer:NOT NULL",
+        "name:character varying(255):NOT NULL",
+        "category_id:integer:NULL",
+        "price:numeric(10,2):NOT NULL",
+        "sku:character varying(50):NULL",
+        "description:text:NULL",
+        "created_by:integer:NULL",
+        "weight:numeric(8,2):NULL",
+        "created_at:timestamp without time zone:NULL"
+      ],
+      "indexes": [
+        "products_pkey(id):UNIQUE",
+        "idx_products_category_id(category_id)",
+        "idx_products_created_by(created_by)"
+      ]
+    },
+    "orders": {
+      "columns": [
+        "id:integer:NOT NULL",
+        "user_id:integer:NULL",
+        "shipping_address_id:integer:NULL",
+        "status:character varying(50):NULL",
+        "total:numeric(10,2):NOT NULL",
+        "ordered_at:timestamp without time zone:NULL"
+      ],
+      "indexes": [
+        "orders_pkey(id):UNIQUE",
+        "idx_orders_user_id(user_id)",
+        "idx_orders_shipping_address_id(shipping_address_id)"
+      ]
+    },
+    "deleted_table_for_drift": {
+      "columns": ["id:integer:NOT NULL", "data:text:NULL"],
+      "indexes": ["deleted_table_for_drift_pkey(id):UNIQUE"]
+    }
+  },
+  "createdAt": "2026-04-20T10:00:00.000Z"
+}

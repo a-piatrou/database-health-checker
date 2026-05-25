@@ -7,6 +7,7 @@ A TypeScript CLI tool for automated database health checks.
 ```bash
 npm install
 npm run build
+npm test
 ```
 
 ## Usage
@@ -15,4 +16,6 @@ npm run build
 npx dbhealth --config dbtest.config.ts
 ```
 
-For detailed configuration, see `dbtest.config.example.ts`.
+Supports PostgreSQL, MySQL, MariaDB, SQLite, MongoDB, and SQL Server.
+
+For detailed configuration options, see `dbtest.config.example.ts`.

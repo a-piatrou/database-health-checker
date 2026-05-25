@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+*.db
+coverage/
+reports/
+dbtest.config.ts
+data/
